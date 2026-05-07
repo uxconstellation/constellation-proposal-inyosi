@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inyosi — Zoho CRM Integration Proposal | Constellation</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal:        #173F3F;
+      --orange:      #FE6E36;
+      --black:       #1B1C21;
+      --darkgreen:   #160C15;
+      --white:       #FFFFFF;
+      --text-light:  rgba(255,255,255,0.75);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Satoshi', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Satoshi', sans-serif;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    em { font-style: normal; color: var(--orange); }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 2.5rem;
+      background: rgba(27,28,33,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    nav img { height: 26px; }
+
+    .nav-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      padding: 0.35rem 0.85rem;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 100px;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 2.5rem 6rem;
+      overflow: hidden;
+      background: var(--darkgreen);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 30% 60%, rgba(23,63,63,0.9) 0%, rgba(22,12,21,0.95) 60%);
+    }
+
+    .hero-clouds {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .hero-ellipse {
+      position: absolute;
+      bottom: -20%;
+      left: -10%;
+      width: 60vw;
+      height: 60vw;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(254,110,54,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-astronaut {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      height: 90vh;
+      max-height: 700px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+
+    .eyebrow span {
+      display: inline-block;
+      width: 32px;
+      height: 2px;
+      background: var(--orange);
+    }
+
+    h1 {
+      font-size: clamp(4rem, 9vw, 8rem);
+      letter-spacing: -0.04em;
+      line-height: 0.95;
+      margin-bottom: 3rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-meta-item label {
+      display: block;
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 0.2rem;
+    }
+
+    .hero-meta-item value {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    /* INTRO STRIP */
+    .intro-strip {
+      background: var(--orange);
+      padding: 3rem 2.5rem;
+    }
+
+    .intro-strip-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 4rem;
+    }
+
+    .big-num {
+      font-size: clamp(4rem, 8vw, 7rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 0.9;
+      color: var(--white);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .intro-strip p {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.9);
+      max-width: 600px;
+    }
+
+    /* SECTIONS */
+    .section { padding: 7rem 2.5rem; }
+    .section--dark { background: var(--black); }
+    .section--teal { background: var(--teal); }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--orange);
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    /* CHALLENGE CARDS */
+    .challenge-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .challenge-item {
+      padding: 1.75rem;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .challenge-item .icon {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .challenge-item .icon svg {
+      width: 28px;
+      height: 28px;
+      stroke: var(--orange);
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .challenge-item h4 {
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+      color: var(--white);
+    }
+
+    .challenge-item p {
+      font-size: 0.85rem;
+      color: var(--text-light);
+    }
+
+    /* TIMELINE */
+    .timeline {
+      margin-top: 4rem;
+      position: relative;
+      padding-left: 3rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 16px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 3.5rem;
+    }
+
+    .timeline-item:last-child { margin-bottom: 0; }
+
+    .timeline-dot {
+      position: absolute;
+      left: -3rem;
+      top: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--teal);
+      border: 2px solid var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.05em;
+    }
+
+    .weeks {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--orange);
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-item h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .timeline-item p {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      margin-bottom: 1.25rem;
+      max-width: 700px;
+    }
+
+    .timeline-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 100px;
+      background: rgba(255,255,255,0.07);
+      color: rgba(255,255,255,0.7);
+      font-weight: 500;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .tag--orange {
+      background: rgba(254,110,54,0.12);
+      color: var(--orange);
+      border-color: rgba(254,110,54,0.25);
+    }
+
+    /* FEATURE TABLE */
+    .feature-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .feature-table th {
+      text-align: left;
+      padding: 0.75rem 1rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      font-weight: 500;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .feature-table td {
+      padding: 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.88rem;
+      color: var(--text-light);
+      vertical-align: top;
+    }
+
+    .feature-table td:first-child {
+      color: var(--white);
+      font-weight: 500;
+      width: 45%;
+    }
+
+    .feature-table td:nth-child(2) { width: 14%; }
+
+    .feature-table tbody tr:hover td { background: rgba(254,110,54,0.04); }
+
+    /* BADGES */
+    .badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border-radius: 100px;
+    }
+
+    .badge--new {
+      background: rgba(254,110,54,0.15);
+      color: var(--orange);
+      border: 1px solid rgba(254,110,54,0.3);
+    }
+
+    .badge--oos {
+      background: rgba(255,255,255,0.06);
+      color: rgba(255,255,255,0.4);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* INTEGRATIONS */
+    .integration-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .integration-card {
+      padding: 2rem;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .integration-card:hover {
+      border-color: rgba(254,110,54,0.3);
+      background: rgba(254,110,54,0.05);
+    }
+
+    .integration-card .int-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+
+    .integration-card p { font-size: 0.85rem; color: var(--text-light); }
+
+    /* NEEDS */
+    .needs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .need-card {
+      padding: 2.5rem;
+      border-radius: 16px;
+      background: var(--teal);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .need-card::before {
+      content: attr(data-num);
+      position: absolute;
+      top: -0.5rem;
+      right: 1rem;
+      font-size: 6rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.06);
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .need-card h4 {
+      font-size: 1.05rem;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+    }
+
+    .need-card p { font-size: 0.88rem; color: rgba(255,255,255,0.75); }
+
+    /* RISK TABLE */
+    .risk-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 3rem;
+    }
+
+    .risk-table th {
+      text-align: left;
+      padding: 0.75rem 1.25rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      font-weight: 500;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .risk-table td {
+      padding: 1.25rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      vertical-align: top;
+      font-size: 0.9rem;
+      color: var(--text-light);
+    }
+
+    .risk-table td:first-child {
+      color: var(--white);
+      font-weight: 600;
+      width: 30%;
+    }
+
+    .risk-table tbody tr:hover td { background: rgba(254,110,54,0.04); }
+
+    /* OOS */
+    .oos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .oos-card {
+      padding: 2rem;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.02);
+    }
+
+    .oos-card h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 0.5rem;
+    }
+
+    .oos-card p { font-size: 0.85rem; color: rgba(255,255,255,0.35); }
+
+    /* APPROACH */
+    .approach-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .approach-card {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .approach-card-header {
+      padding: 2rem 2rem 1.5rem;
+      background: var(--teal);
+    }
+
+    .approach-card-header.orange { background: var(--orange); }
+
+    .approach-card-header .step-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 0.5rem;
+    }
+
+    .approach-card-header h3 {
+      font-size: 1.5rem;
+      color: var(--white);
+    }
+
+    .approach-card-body {
+      padding: 2rem;
+      background: rgba(255,255,255,0.03);
+    }
+
+    .approach-card-body p {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      margin-bottom: 1rem;
+    }
+
+    .approach-card-body p:last-child { margin-bottom: 0; }
+
+    /* PRICING */
+    .pricing-hero {
+      text-align: center;
+      padding: 4rem 0 3rem;
+    }
+
+    .pricing-total {
+      font-size: clamp(4rem, 10vw, 8rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--orange);
+    }
+
+    .pricing-subtitle {
+      font-size: 1rem;
+      color: var(--text-light);
+      margin-top: 0.75rem;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .pricing-card {
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.08);
+      overflow: hidden;
+    }
+
+    .pricing-card.featured {
+      border-color: rgba(254,110,54,0.4);
+    }
+
+    .pricing-card-head {
+      padding: 1.5rem 2rem;
+      background: rgba(255,255,255,0.05);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .pricing-card.featured .pricing-card-head {
+      background: rgba(254,110,54,0.12);
+      border-bottom-color: rgba(254,110,54,0.2);
+    }
+
+    .pricing-card-head h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .pricing-card-head .price {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--orange);
+      letter-spacing: -0.02em;
+    }
+
+    .pricing-card-body { padding: 1.5rem 2rem; }
+
+    .pricing-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      gap: 1rem;
+    }
+
+    .pricing-line:last-child { border-bottom: none; }
+
+    .pricing-line .line-name {
+      font-size: 0.88rem;
+      color: var(--text-light);
+      flex: 1;
+    }
+
+    .pricing-line .line-amount {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--white);
+      white-space: nowrap;
+    }
+
+    .pricing-note {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.35);
+      margin-top: 2rem;
+      line-height: 1.6;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 1.5rem;
+    }
+
+    /* ONCE-OFF CARD */
+    .once-off-card {
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.08);
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+
+    .once-off-head {
+      padding: 1.5rem 2rem;
+      background: rgba(255,255,255,0.05);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .once-off-head h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .once-off-head .price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--orange);
+    }
+
+    .once-off-body { padding: 1.5rem 2rem; }
+
+    /* CTA */
+    .cta-section {
+      position: relative;
+      overflow: hidden;
+      background: var(--teal);
+      padding: 6rem 2rem 8rem;
+      text-align: center;
+      min-height: 600px;
+    }
+
+    .cta-section .cta-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(254,110,54,0.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-section .cta-clouds {
+      position: absolute;
+      bottom: -10%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120%;
+      opacity: 0.25;
+      pointer-events: none;
+    }
+
+    .cta-section .cta-astronaut {
+      position: absolute;
+      right: 5%;
+      bottom: 0;
+      height: 70vh;
+      max-height: 550px;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .cta-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .cta-content h2 {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    .cta-content p {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 3rem;
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      text-align: left;
+      max-width: 500px;
+      margin: 0 auto 3rem;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+      padding: 1.25rem 1.5rem;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .step-item p {
+      color: var(--white);
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--black);
+      padding: 3rem 2rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer img { height: 22px; opacity: 0.6; }
+    footer p { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+
+    .divider {
+      height: 1px;
+      background: rgba(255,255,255,0.07);
+      margin: 0;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .challenge-grid, .integration-grid, .needs-grid,
+      .oos-grid, .approach-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .hero-astronaut { height: 50vh; right: -5%; opacity: 0.4; }
+      .intro-strip-inner { flex-direction: column; gap: 1rem; }
+      nav { padding: 1rem; }
+      .timeline::before { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <img src="assets/logo-white.svg" alt="Constellation" />
+    <span class="nav-tag">Confidential Proposal</span>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <img src="assets/clouds.webp" alt="" class="hero-clouds" />
+    <div class="hero-ellipse"></div>
+    <img src="assets/astronaut.png" alt="" class="hero-astronaut" />
+    <div class="hero-content">
+      <div class="eyebrow"><span></span> Zoho CRM Integration</div>
+      <h1><em>Inyosi</em><br>Proposal</h1>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <label>Client</label>
+          <value>Inyosi</value>
+        </div>
+        <div class="hero-meta-item">
+          <label>Prepared By</label>
+          <value>Aldo Calitz</value>
+        </div>
+        <div class="hero-meta-item">
+          <label>Date</label>
+          <value>May 2026</value>
+        </div>
+        <div class="hero-meta-item">
+          <label>Scope</label>
+          <value>Once-off + Retainer</value>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO STRIP -->
+  <div class="intro-strip">
+    <div class="intro-strip-inner">
+      <div class="big-num">01</div>
+      <p>Your current lead capture system has broken down. A fragile chain of external scripts, cron jobs, and third-party connectors has left your CRM disconnected from your website. We will fix that, permanently, using tools you already own.</p>
+    </div>
+  </div>
+
+  <!-- CONTEXT -->
+  <section class="section section--dark" id="context">
+    <div class="container">
+      <div class="section-label">01 — Context</div>
+      <h2 style="font-size: clamp(2rem, 5vw, 3.5rem); max-width: 700px; margin-bottom: 1.5rem;">
+        The problem is not your CRM.<br>It is the architecture around it.
+      </h2>
+      <p style="color: var(--text-light); max-width: 680px; font-size: 1rem;">
+        Your paid search campaigns are driving qualified leads to your website, but those leads are not reliably reaching your Zoho CRM. The previous setup introduced unnecessary complexity that no internal team should be expected to maintain.
+      </p>
+      <div class="challenge-grid">
+        <div class="challenge-item">
+          <div class="icon">
+            <svg viewBox="0 0 24 24"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+          </div>
+          <h4>Broken External Script</h4>
+          <p>A custom Python script running on a Linux server with a cron job was responsible for pulling form data into Zoho CRM. Authorization failures have rendered it non-functional.</p>
+        </div>
+        <div class="challenge-item">
+          <div class="icon">
+            <svg viewBox="0 0 24 24"><path d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+          </div>
+          <h4>Lost Attachments</h4>
+          <p>Critical documents submitted with applications are not reaching CRM records. Attachment handling was the primary failure point of the previous Zapier and custom code approach.</p>
+        </div>
+        <div class="challenge-item">
+          <div class="icon">
+            <svg viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <h4>No Internal Ownership</h4>
+          <p>The current system requires specialized developer knowledge to maintain. Your team cannot troubleshoot or update it independently, creating a permanent dependency on external parties.</p>
+        </div>
+        <div class="challenge-item">
+          <div class="icon">
+            <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <h4>Pipeline Integrity at Risk</h4>
+          <p>Leads entering through paid search are not being tracked through your qualification pipeline. Every day the integration is broken, potential deals are being lost without visibility.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- IMPLEMENTATION PLAN -->
+  <section class="section section--dark" id="plan">
+    <div class="container">
+      <div class="section-label">02 — Implementation Plan</div>
+      <h2 style="font-size: clamp(2rem, 5vw, 3.5rem); max-width: 700px; margin-bottom: 1rem;">
+        A clean, phased delivery in under two weeks.
+      </h2>
+      <p style="color: var(--text-light); max-width: 680px; font-size: 1rem;">
+        The implementation is straightforward because we are replacing complexity with simplicity. Three phases, clear deliverables, and a tested result before handover.
+      </p>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot">01</div>
+          <div class="weeks">Week 1</div>
+          <h3>Discovery &amp; Form Build</h3>
+          <p>We review your existing Gravity Forms setup and Zoho CRM field structure. We then rebuild the inquiry form natively in Zoho Forms, configuring all required fields, file upload parameters, and storage settings appropriate to your Zoho plan.</p>
+          <div class="timeline-tags">
+            <span class="tag">CRM field audit</span>
+            <span class="tag">Zoho Forms build</span>
+            <span class="tag">File upload configuration</span>
+            <span class="tag tag--orange">Deliverable: Live form in Zoho</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">02</div>
+          <div class="weeks">Week 1 – 2</div>
+          <h3>CRM Integration &amp; Attachment Mapping</h3>
+          <p>We connect the Zoho Form directly to the Leads module in your CRM, mapping each field to the Qualification stage. Attachment handling is configured natively, ensuring uploaded documents are automatically linked to the corresponding CRM record.</p>
+          <div class="timeline-tags">
+            <span class="tag">Field mapping to Leads module</span>
+            <span class="tag">Qualification stage routing</span>
+            <span class="tag">Native attachment sync</span>
+            <span class="tag tag--orange">Deliverable: Live CRM integration</span>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">03</div>
+          <div class="weeks">Week 2</div>
+          <h3>Testing, Embed &amp; Handover</h3>
+          <p>We conduct end-to-end testing to confirm data flow, attachment handling, and CRM record creation. We provide the iframe embed code and guidance to your CTO for deployment on the WordPress site. The old Python script and cron job are decommissioned.</p>
+          <div class="timeline-tags">
+            <span class="tag">End-to-end testing</span>
+            <span class="tag">WordPress embed guidance</span>
+            <span class="tag">Cron job decommission</span>
+            <span class="tag tag--orange">Deliverable: Fully live solution</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SCOPE OF WORK -->
+  <section class="section section--dark" id="scope">
+    <div class="container">
+      <div class="section-label">03 — Scope of Work</div>
+      <h2 style="font-size: clamp(2rem, 5vw, 3.5rem); max-width: 700px; margin-bottom: 1rem;">
+        What is included, and what is not.
+      </h2>
+      <table class="feature-table">
+        <thead>
+          <tr>
+            <th>Deliverable</th>
+            <th>Status</th>
+            <th>Detail</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Zoho Forms rebuild (single form)</td>
+            <td><span class="badge badge--new">New</span></td>
+            <td>Full rebuild of the inquiry/application form natively within Zoho Forms, replacing the existing Gravity Forms setup.</td>
+          </tr>
+          <tr>
+            <td>CRM field mapping to Qualification stage</td>
+            <td><span class="badge badge--new">New</span></td>
+            <td>All form fields mapped to the corresponding Leads module fields in Zoho CRM, routed to the Qualification stage.</td>
+          </tr>
+          <tr>
+            <td>Native attachment configuration</td>
+            <td><span class="badge badge--new">New</span></td>
+            <td>File upload fields configured with appropriate size limits; attachments mapped to CRM records using Zoho's native integration.</td>
+          </tr>
+          <tr>
+            <td>WordPress embed guidance</td>
+            <td><span class="badge badge--new">New</span></td>
+            <td>iframe embed code and implementation guidance provided to your CTO for deployment on the WordPress site.</td>
+          </tr>
+          <tr>
+            <td>End-to-end testing</td>
+            <td><span class="badge badge--new">New</span></td>
+            <td>Full test cycle confirming data flow, attachment handling, and CRM record creation before handover.</td>
+          </tr>
+          <tr>
+            <td>WordPress site redesign or development</td>
+            <td><span class="badge badge--oos">Out of Scope</span></td>
+            <td>No changes to the WordPress site structure or design are included. Embed code is provided for your team to implement.</td>
+          </tr>
+          <tr>
+            <td>CRM pipeline restructuring</td>
+            <td><span class="badge badge--oos">Out of Scope</span></td>
+            <td>The existing pipeline stages (Qualification, Deal, Pre-Assessment, Due Diligence) are not modified. We work within the current structure.</td>
+          </tr>
+          <tr>
+            <td>Historical data migration</td>
+            <td><span class="badge badge--oos">Out of Scope</span></td>
+            <td>Migration of past submissions from the old Gravity Forms setup is not included in this engagement.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- INTEGRATIONS -->
+  <section class="section section--dark" id="integrations">
+    <div class="container">
+      <div class="section-label">04 — Integrations</div>
+      <h2 style="font-size: clamp(2rem, 5vw, 3.5rem); max-width: 700px; margin-bottom: 1rem;">
+        Native tools. No external dependencies.
+      </h2>
+      <p style="color: var(--text-light); max-width: 680px; font-size: 1rem; margin-bottom: 0;">
+        The new solution operates entirely within the Zoho ecosystem, eliminating the need for external servers, third-party automation tools, or custom code.
+      </p>
+      <div class="integration-grid">
+        <div class="integration-card">
+          <div class="int-name">Zoho Forms</div>
+          <p>The form is rebuilt natively here. Zoho Forms handles data collection, file uploads, and submission routing without any external dependencies.</p>
+        </div>
+        <div class="integration-card">
+          <div class="int-name">Zoho CRM</div>
+          <p>The native Zoho Forms integration pushes submissions directly into the Leads module at the Qualification stage, with attachments linked automatically.</p>
+        </div>
+        <div class="integration-card">
+          <div class="int-name">WordPress (Embed)</div>
+          <p>The form is embedded via a standard iframe. No WordPress plugins or custom code are required. Updates to the form reflect on the site automatically.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- YOUR INPUT -->
+  <section class="section section--dark" id="input">
+    <div class="container">
+      <div class="section-label">05 — Your Input</div>
+      <h2 style="font-size: clamp(2rem, 5vw, 3.5rem); max-width: 700px; margin-bottom: 1rem;">
+        What we need from you to begin.
+      </h2>
+      <div class="needs-grid">
+        <div class="need-card" data-num="1">
+          <h4>Zoho Access</h4>
+          <p>Administrative access to your Zoho CRM and Zoho Forms accounts so we can build, configure, and test the integration directly.</p>
+        </div>
+        <div class="need-card" data-num="2">
+          <h4>CRM Field Confirmation</h4>
+          <p>A sensitized export or walkthrough of the current Leads module fields so we can map the form accurately to your Qualification stage requirements.</p>
+        </div>
+        <div class="need-card" data-num="3">
+          <h4>Signed Agreement</h4>
+          <p>Review and signature of the service agreement and SLA before project kickoff. This protects both parties and sets clear expectations for the engagement.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- APPROACH -->
+  <section class="section section--dark" id="approach">
+    <div class="container">
+      <div class="section-label">06 — Our Approach</div>
+      <h2 style="font-size: clamp(2rem, 5vw, 3.5rem); max-width: 700px; margin-bottom: 1rem;">
+        Simplicity is the strategy.
+      </h2>
+      <p style="color: var(--text-light); max-width: 680px; font-size: 1rem; margin-bottom: 0;">
+        The previous agency introduced complexity where none was needed. Our approach is the opposite: use the tools you already pay for, configure them correctly, and remove every external dependency.
+      </p>
+      <div class="approach-grid">
+        <div class="approach-card">
+          <div class="approach-card-header">
+            <div class="step-label">Principle 01</div>
+            <h3>Native First</h3>
+          </div>
+          <div class="approach-card-body">
+            <p>We build within the Zoho ecosystem using native integrations. Zoho Forms connects directly to Zoho CRM without middleware, webhooks, or custom scripts. This means fewer failure points and a system your team can understand.</p>
+          </div>
+        </div>
+        <div class="approach-card">
+          <div class="approach-card-header orange">
+            <div class="step-label">Principle 02</div>
+            <h3>Test Before Handover</h3>
+          </div>
+          <div class="approach-card-body">
+            <p>Nothing is handed over until it has been tested end-to-end. We submit test entries, verify CRM record creation, confirm attachment linking, and validate the embed on the live WordPress environment before sign-off.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- RISK -->
+  <section class="section section--dark" id="risk">
+    <div class="container">
+      <div class="section-label">07 — Risk Management</div>
+      <h2 style="font-size: clamp(2rem, 5vw, 3.5rem); max-width: 700px; margin-bottom: 1rem;">
+        Known risks and how we mitigate them.
+      </h2>
+      <table class="risk-table">
+        <thead>
+          <tr>
+            <th>Risk</th>
+            <th>Likelihood</th>
+            <th>Mitigation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Zoho Forms storage limit exceeded</td>
+            <td>Medium</td>
+            <td>We assess the client's current Zoho Forms plan during discovery. If the expected attachment volume exceeds the plan's storage, we recommend an upgrade before going live. Storage tiers range from 200MB (Free) to 10GB (Premium).</td>
+          </tr>
+          <tr>
+            <td>CRM required fields blocking submission</td>
+            <td>Medium</td>
+            <td>We audit the Leads module required fields before building the form. Any mandatory CRM field that is not collected by the form will be identified and resolved during the mapping phase.</td>
+          </tr>
+          <tr>
+            <td>WordPress embed compatibility issue</td>
+            <td>Low</td>
+            <td>The iframe embed method is universally compatible with WordPress. We provide the embed code and guidance to the client's CTO. No WordPress plugin is required.</td>
+          </tr>
+          <tr>
+            <td>Delayed access provisioning</td>
+            <td>Low</td>
+            <td>The two-week timeline assumes Zoho access is granted within 48 hours of project kickoff. Delays in access provisioning will extend the timeline accordingly.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- INVESTMENT -->
+  <section class="section section--dark" id="investment">
+    <div class="container">
+      <div class="section-label">08 — Investment</div>
+      <h2 style="font-size: clamp(2rem, 5vw, 3.5rem); max-width: 700px; margin-bottom: 1rem;">
+        Transparent pricing. No hidden costs.
+      </h2>
+      <p style="color: var(--text-light); max-width: 680px; font-size: 1rem; margin-bottom: 3rem;">
+        The commercial structure is divided into a once-off implementation fee and a flexible monthly support retainer. Choose the support tier that matches your anticipated usage.
+      </p>
+
+      <!-- Once-off -->
+      <div class="once-off-card">
+        <div class="once-off-head">
+          <h4>Once-off Implementation</h4>
+          <div class="price">R 5,500</div>
+        </div>
+        <div class="once-off-body">
+          <div class="pricing-line">
+            <span class="line-name">Zoho Forms rebuild (single form, all fields)</span>
+            <span class="line-amount">Included</span>
+          </div>
+          <div class="pricing-line">
+            <span class="line-name">CRM field mapping to Qualification stage</span>
+            <span class="line-amount">Included</span>
+          </div>
+          <div class="pricing-line">
+            <span class="line-name">Native attachment configuration and mapping</span>
+            <span class="line-amount">Included</span>
+          </div>
+          <div class="pricing-line">
+            <span class="line-name">End-to-end testing and sign-off</span>
+            <span class="line-amount">Included</span>
+          </div>
+          <div class="pricing-line">
+            <span class="line-name">WordPress embed code and CTO guidance</span>
+            <span class="line-amount">Included</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Monthly support options -->
+      <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--text-light); font-weight: 500;">Monthly Support Retainer — Choose Your Tier</h3>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="pricing-card-head">
+            <h4>Option A</h4>
+            <div class="price">R 7,500 / month</div>
+          </div>
+          <div class="pricing-card-body">
+            <div class="pricing-line">
+              <span class="line-name">Dedicated Zoho support hours</span>
+              <span class="line-amount">5 hrs/month</span>
+            </div>
+            <div class="pricing-line">
+              <span class="line-name">CRM troubleshooting and configuration</span>
+              <span class="line-amount">Included</span>
+            </div>
+            <div class="pricing-line">
+              <span class="line-name">Minor form updates and field changes</span>
+              <span class="line-amount">Included</span>
+            </div>
+            <div class="pricing-line">
+              <span class="line-name">Priority response time</span>
+              <span class="line-amount">1 business day</span>
+            </div>
+          </div>
+        </div>
+        <div class="pricing-card featured">
+          <div class="pricing-card-head">
+            <h4>Option B</h4>
+            <div class="price">R 5,000 / month</div>
+          </div>
+          <div class="pricing-card-body">
+            <div class="pricing-line">
+              <span class="line-name">Dedicated Zoho support hours</span>
+              <span class="line-amount">3 hrs/month</span>
+            </div>
+            <div class="pricing-line">
+              <span class="line-name">CRM troubleshooting and configuration</span>
+              <span class="line-amount">Included</span>
+            </div>
+            <div class="pricing-line">
+              <span class="line-name">Minor form updates and field changes</span>
+              <span class="line-amount">Included</span>
+            </div>
+            <div class="pricing-line">
+              <span class="line-name">Response time</span>
+              <span class="line-amount">2 business days</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="pricing-note">
+        All fees are quoted exclusive of VAT. Zoho product subscription fees (Zoho Forms, Zoho CRM) are billed directly by Zoho and are not included in the above. Should the attachment volume require a Zoho Forms plan upgrade, this will be recommended during discovery and is the client's responsibility to action. Additional hours beyond the monthly retainer are billed at R 1,500 per hour.
+      </p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- NEXT STEPS / CTA -->
+  <section class="cta-section" id="next-steps">
+    <div class="cta-bg"></div>
+    <img src="assets/clouds.webp" alt="" class="cta-clouds" />
+    <img src="assets/astronaut.png" alt="" class="cta-astronaut" />
+    <div class="cta-content">
+      <div class="section-label" style="color: rgba(255,255,255,0.6); justify-content: center; display: flex; margin-bottom: 1.5rem;">09 — Next Steps</div>
+      <h2>Ready to get your pipeline working again?</h2>
+      <p>Three steps to kickoff.</p>
+      <div class="steps-list">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <p>Select your preferred support tier (Option A or Option B) and confirm.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <p>Provide administrative access to your Zoho CRM and Zoho Forms accounts.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <p>Sign the service agreement and SLA to initiate the project kickoff.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <img src="assets/logo-white.svg" alt="Constellation" />
+      <p>Aldo Calitz / CEO, Constellation &nbsp;&bull;&nbsp; aldo@uxconstellation.com &nbsp;&bull;&nbsp; uxconstellation.com</p>
+      <p>Confidential. Prepared for Inyosi. May 2026.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
